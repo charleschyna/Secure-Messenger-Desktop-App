@@ -4,17 +4,24 @@
   "description": "Secure Messenger Desktop - Chat List + Sync Simulator",
   "main": "dist/main/main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "npm run build && electron .",
-    "build": "npm run build:main && npm run build:renderer",
-    "build:main": "tsc -p tsconfig.main.json",
-    "build:renderer": "webpack --config webpack.config.js",
+    "start": "node init && electron .",
+    "dev": "node init && npm run build && electron .",
+    "build": "node init && npm run build:main && npm run build:renderer",
+    "build:main": "node init && tsc -p tsconfig.main.json",
+    "build:renderer": "node init && webpack --config webpack.config.js",
     "watch": "concurrently \"npm run watch:main\" \"npm run watch:renderer\"",
     "watch:main": "tsc -p tsconfig.main.json --watch",
     "watch:renderer": "webpack --config webpack.config.js --watch",
     "clean": "rimraf dist"
   },
-  "keywords": ["electron", "react", "typescript", "messenger", "sqlite", "websocket"],
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "messenger",
+    "sqlite",
+    "websocket"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
